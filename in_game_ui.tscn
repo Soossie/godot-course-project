@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://2gecm83yrxrr"]
+
+[ext_resource type="Texture2D" uid="uid://c64s86cy4u612" path="res://Sprites/1-bit_UI_byBatuhanK.png" id="1_kenku"]
+[ext_resource type="FontFile" uid="uid://c3qrkhsn7nwlc" path="res://dungeon-mode.ttf" id="2_e6quo"]
+[ext_resource type="Script" uid="uid://bn2guysrc36yd" path="res://Scripts/label.gd" id="2_onc8m"]
+
+[node name="In Game UI" type="Control" unique_id=2077867504]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Main Menu" type="MarginContainer" parent="." unique_id=495273232]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HUD" type="MarginContainer" parent="." unique_id=1011982407]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD" unique_id=2078883616]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_constants/separation = 40
+
+[node name="Text Box" type="NinePatchRect" parent="HUD/VBoxContainer" unique_id=544334520]
+custom_minimum_size = Vector2(500, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+texture = ExtResource("1_kenku")
+region_rect = Rect2(90, 59, 53, 19)
+
+[node name="Label" type="Label" parent="HUD/VBoxContainer/Text Box" unique_id=790182650]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -178.0
+offset_top = -58.0
+offset_right = 170.0
+offset_bottom = 58.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_e6quo")
+theme_override_font_sizes/font_size = 58
+text = "Text"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+script = ExtResource("2_onc8m")
+
+[node name="Control" type="Control" parent="HUD/VBoxContainer" unique_id=379165639]
+layout_mode = 2
+
+[node name="Popup Menu" type="MarginContainer" parent="." unique_id=332073348]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0

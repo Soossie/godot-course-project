@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://qla0anwrb261"]
+
+[ext_resource type="Shader" uid="uid://d1exxmsnsae1o" path="res://Subpixel.gdshader" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://cul2jicipq28g" path="res://Scripts/main.gd" id="1_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://lqb75q2acl6" path="res://Game scene.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://2gecm83yrxrr" path="res://in_game_ui.tscn" id="3_h2yge"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ig7tw"]
+shader = ExtResource("1_0xm2m")
+shader_parameter/cam_offset = Vector2(0, 0)
+
+[node name="Main" type="Node2D" unique_id=998207259]
+script = ExtResource("1_1bvp3")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1378589406]
+texture_filter = 1
+material = SubResource("ShaderMaterial_ig7tw")
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 478.0
+offset_bottom = 268.0
+scale = Vector2(4, 4)
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=2082158530]
+handle_input_locally = false
+size = Vector2i(482, 272)
+render_target_update_mode = 4
+
+[node name="Game scene" parent="SubViewportContainer/SubViewport" unique_id=2017247116 instance=ExtResource("1_ig7tw")]
+texture_filter = 1
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1969054498]
+
+[node name="In Game UI" parent="CanvasLayer" unique_id=2077867504 instance=ExtResource("3_h2yge")]
